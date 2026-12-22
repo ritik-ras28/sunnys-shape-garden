@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>सनी का आकार बगीचा</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="garden-bg" aria-hidden="true">
+    <div class="cloud cloud-1"></div>
+    <div class="cloud cloud-2"></div>
+    <div class="hill hill-back"></div>
+    <div class="hill hill-front"></div>
+    <div class="celebration-layer" id="celebration-layer"></div>
+  </div>
+
+  <div class="app-shell" id="app-shell">
+    <!-- Top Bar: Visible in game & completion screens (and sound toggle on start) -->
+    <header class="top-bar" id="top-bar">
+      <div class="top-bar-left">
+        <button
+          type="button"
+          class="icon-btn home-btn hidden"
+          id="home-btn"
+          aria-label="Back to start screen"
+          title="Back to start"
+        >
+          <svg viewBox="0 0 48 48" width="28" height="28" aria-hidden="true">
+            <path d="M8 22 L24 9 L40 22" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M13 21 V38 A2 2 0 0 0 15 40 H33 A2 2 0 0 0 35 38 V21" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+            <rect x="20" y="28" width="8" height="12" rx="2" fill="currentColor" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="top-bar-center">
+        <div
+          class="progress-garden hidden"
+          id="progress-garden"
+          role="progressbar"
+          aria-label="Garden progress"
+          aria-valuemin="0"
+          aria-valuemax="3"
+          aria-valuenow="0"
+        ></div>
+      </div>
+
+      <div class="top-bar-right">
+        <button
+          type="button"
+          class="icon-btn sound-btn"
+          id="sound-btn"
+          aria-label="Mute sound"
+          aria-pressed="false"
+          title="Toggle sound"
+        >
+          <!-- Sound On Icon -->
+          <svg class="icon-sound-on" viewBox="0 0 48 48" width="28" height="28" aria-hidden="true">
+            <path d="M10 19 H17 L27 11 V37 L17 29 H10 A2 2 0 0 1 8 27 V21 A2 2 0 0 1 10 19 Z" fill="currentColor" />
+            <path d="M33 17 C36 20 36 28 33 31" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" />
+            <path d="M38 12 C43 18 43 30 38 36" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" />
+          </svg>
+          <!-- Sound Off Icon -->
+          <svg class="icon-sound-off hidden" viewBox="0 0 48 48" width="28" height="28" aria-hidden="true">
+            <path d="M10 19 H17 L27 11 V37 L17 29 H10 A2 2 0 0 1 8 27 V21 A2 2 0 0 1 10 19 Z" fill="currentColor" />
+            <path d="M33 18 L41 30 M41 18 L33 30" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="stage">
+      <!-- START SCREEN -->
+      <section class="screen screen-start" id="screen-start" aria-label="Start screen">
+        <div class="start-hero">
+          <div class="sunny-container sunny-large" id="start-sunny" aria-hidden="true"></div>
+          <h1 class="game-title">सनी का आकार बगीचा</h1>
+        </div>
+
+        <button
+          type="button"
+          class="play-btn"
+          id="play-btn"
+          aria-label="खेलें"
+        >
+          <svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true">
+            <path d="M15 10 L39 24 L15 38 Z" fill="currentColor" stroke="currentColor" stroke-width="4" stroke-linejoin="round" />
+          </svg>
+          <span>खेलें</span>
+        </button>
+      </section>
+
+      <!-- GAME SCREEN -->
+      <section class="screen screen-game hidden" id="screen-game" aria-label="Shape matching game">
+        <div class="prompt-area">
+          <button
+            type="button"
+            class="sunny-cue-btn"
+            id="repeat-cue-btn"
+            aria-label="Hear shape name again"
+            title="Tap to hear again"
+          >
+            <span class="sunny-container sunny-medium" id="game-sunny" aria-hidden="true"></span>
+          </button>
+
+          <button
+            type="button"
+            class="target-sign"
+            id="target-sign"
+            aria-label="Target shape"
+          >
+            <span class="target-shape-slot" id="target-shape-slot" aria-hidden="true"></span>
+            <span class="target-hint-dot" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18">
+                <path d="M4 9 H8 L14 4 V20 L8 15 H4 Z" fill="currentColor" />
+                <path d="M18 8 C20 10 20 14 18 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
+              </svg>
+            </span>
+          </button>
+        </div>
+
+        <div class="sr-only" id="game-status" aria-live="polite"></div>
+
+        <div class="choices-grid" id="choices-grid" role="group" aria-label="Shape choices">
+          <!-- Answer buttons injected by ui.js -->
+        </div>
+      </section>
+
+      <!-- COMPLETION SCREEN -->
+      <section class="screen screen-complete hidden" id="screen-complete" aria-label="Celebration screen">
+        <div class="sunny-container sunny-large" id="complete-sunny" aria-hidden="true"></div>
+        <h2 class="complete-title">शाबाश!</h2>
+        <div class="complete-flowers" id="complete-flowers" aria-hidden="true"></div>
+
+        <button
+          type="button"
+          class="play-btn play-again-btn"
+          id="play-again-btn"
+          aria-label="फिर से खेलें"
+        >
+          <svg viewBox="0 0 48 48" width="40" height="40" aria-hidden="true">
+            <path d="M36 22 A13 13 0 1 1 31 12" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" />
+            <path d="M35 7 L36 16 L27 15 Z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+          </svg>
+          <span>फिर से खेलें</span>
+        </button>
+      </section>
+    </main>
+  </div>
+
+  <script defer src="js/shapes.js"></script>
+  <script defer src="js/audio.js"></script>
+  <script defer src="js/ui.js"></script>
+  <script defer src="js/game.js"></script>
+</body>
+</html>
